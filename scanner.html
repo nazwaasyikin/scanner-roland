@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Barcode Scanner</title>
+  <script src="https://unpkg.com/@zxing/library@latest"></script>
+</head>
+<body>
+  <h2>📷 Barcode Scanner</h2>
+  <video id="preview" width="300" height="200"></video>
+  <p id="result">Scan a barcode...</p>
+
+  <script>
+    // 🔹 Put your reference codes here
+    const referenceCodes = ["123456"];
+
+    const codeReader = new ZXing.BrowserMultiFormatReader();
+    const previewElem = document.getElementById('preview');
+    const resultElem = document.getElementById('result');
+
+    // Start scanning from camera
+    codeReader.decodeFromVideoDevice(null, previewElem, (result, err) => {
+      if (result) {
+        let scanned = result.text;
+        if (referenceCodes.includes(scanned)) {
+          resultElem.innerHTML = "✅ OK: " + scanned;
+          resultElem.style.color = "green";
+        } else {
+          resultElem.innerHTML = "❌ NG: " + scanned;
+          resultElem.style.color = "red";
+        }
+      }
+    });
+  </script>
+</body>
+</html>
